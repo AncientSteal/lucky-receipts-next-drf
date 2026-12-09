@@ -36,6 +36,10 @@ class Receipt(models.Model):
         verbose_name_plural = 'Чеки'
         ordering = ['-registration_date']
 
+        indexes = [
+            models.Index(fields=['user', '-registration_date'], name='idx_receipt_user_reg_date'),
+        ]
+
         constraints = [
             models.UniqueConstraint(
                 fields=['fn', 'fd', 'fp'],

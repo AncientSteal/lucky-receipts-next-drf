@@ -50,8 +50,9 @@ class LogoutView(APIView):
     permission_classes = [permissions.IsAuthenticated]
 
     def post(self, request):
+        username = request.user.username
         logout(request)
-        logger.info("User logout: %s", request.username)
+        logger.info("User logout: %s", username)
         return Response({"detail": "Выход выполнен."}, status=status.HTTP_200_OK)
 
 
